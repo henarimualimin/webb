@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euclid Registration Tool</title>
+    <script src="https://cdn.jsdelivr.net/npm/@faker-js/faker@8.0.0/dist/faker.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+        }
+        .airdrop-banner {
+            text-align: center;
+            background: #2d3748;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            border: 1px solid #4a5568;
+        }
+        .airdrop-banner a {
+            color: #facc15;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .airdrop-banner a:hover {
+            color: #eab308;
+            text-decoration: underline;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: #facc15;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+        .sub {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 1.2rem;
+        }
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #f1f5f9;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+        input:focus {
+            border-color: #facc15;
+            box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
+        }
+        .row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .row .form-group {
+            flex: 1;
+            min-width: 120px;
+        }
+        button {
+            background: #facc15;
+            color: #0f172a;
+            border: none;
+            padding: 0.85rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+        button:hover {
+            background: #eab308;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.2rem;
+            background: #0f172a;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            border: 1px solid #2d3748;
+        }
+        .stats span {
+            font-weight: 600;
+        }
+        .stats .ok { color: #4ade80; }
+        .stats .fail { color: #f87171; }
+        #log {
+            margin-top: 1.5rem;
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            max-height: 450px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border: 1px solid #2d3748;
+        }
+        #log .success { color: #4ade80; }
+        #log .error { color: #f87171; }
+        #log .info { color: #60a5fa; }
+        #log .wait { color: #fbbf24; }
+        .footer {
+            margin-top: 1.8rem;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.75rem;
+            border-top: 1px solid #2d3748;
+            padding-top: 1.2rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 8px;
+        }
+        @media (max-width: 480px) {
+            .container { padding: 1.5rem 1rem; }
+            h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="airdrop-banner">
+        Join Airdrop Nation : 
+        <a href="https://t.me/airdropnationid" target="_blank" rel="noopener noreferrer">
+            https://t.me/airdropnationid
+        </a>
+    </div>
+
+    <h1>⚡ Euclid Registration</h1>
+    <p class="sub">Mass registration tool</p>
+
+    <div class="form-group">
+        <label>Referral Link</label>
+        <input type="text" id="refLink" placeholder="https://prime.euclidprotocol.io/?ref=..." />
+    </div>
+
+    <div class="row">
+        <div class="form-group">
+            <label>Amount</label>
+            <input type="number" id="count" value="5" min="1" max="200" />
+        </div>
+        <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button id="startBtn" onclick="startRegister()">Start</button>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div>✅ Success: <span class="ok" id="successCount">0</span></div>
+        <div>❌ Failed: <span class="fail" id="failCount">0</span></div>
+        <div>⏳ Total: <span id="totalCount">0</span></div>
+    </div>
+
+    <div id="log">📋 Log will appear here...</div>
+    <div class="footer">All processing is done locally – your data stays private</div>
+</div>
+
+<script>
+    // ======== FAKER SETUP ========
+    const faker = window.faker;
+    let useFaker = false;
+    try {
+        if (faker && faker.person) {
+            faker.setLocale('id_ID');
+            useFaker = true;
+        }
+    } catch (_) { /* fallback */ }
+
+    function generateEmail() {
+        let username = '';
+        if (useFaker) {
+            const first = faker.person.firstName().toLowerCase();
+            const last = faker.person.lastName().toLowerCase();
+            username = first + (Math.random() > 0.5 ? last : '');
+        } else {
+            const first = ['andika','budi','citra','doni','eka','fajar','gita','hendra','indah','joko',
+                'kartika','lisa','maya','novi','putri','rudi','sari','taufik','utami','vina','winda','yudi','zainal'];
+            const last = ['saputra','wijaya','kusuma','purnama','rahayu','laksana','pratama','maulana'];
+            username = first[Math.floor(Math.random() * first.length)];
+            if (Math.random() > 0.5) username += last[Math.floor(Math.random() * last.length)];
+        }
+        username += Math.floor(Math.random() * 9000 + 1000);
+        return username + '@gmail.com';
+    }
+
+    // ======== DOM refs ========
+    const logEl = document.getElementById('log');
+    const successSpan = document.getElementById('successCount');
+    const failSpan = document.getElementById('failCount');
+    const totalSpan = document.getElementById('totalCount');
+    const startBtn = document.getElementById('startBtn');
+
+    const API_URL = '/subscribe';
+
+    function extractRef(link) {
+        if (!link) return '';
+        const m = link.match(/[?&]ref=([^&]+)/);
+        return m ? m[1] : link;
+    }
+
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    // ======== Registration ========
+    async function subscribe(email, ref) {
+        try {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, trading_type: 'perps', ref })
+            });
+            const data = await res.json();
+            if (res.ok && data.ok) return { success: true, data };
+            return { success: false, data };
+        } catch (err) {
+            return { success: false, error: err.message };
+        }
+    }
+
+    // ======== UI ========
+    let successCount = 0, failCount = 0;
+
+    function appendLog(msg, type = 'info') {
+        const line = document.createElement('div');
+        line.className = type;
+        line.textContent = msg;
+        logEl.appendChild(line);
+        logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function updateStats() {
+        successSpan.textContent = successCount;
+        failSpan.textContent = failCount;
+        totalSpan.textContent = successCount + failCount;
+    }
+
+    // ======== Main ========
+    async function startRegister() {
+        const refLink = document.getElementById('refLink').value.trim();
+        const countInput = document.getElementById('count');
+        let total = parseInt(countInput.value) || 5;
+        if (total > 200) { total = 200; countInput.value = 200; }
+
+        const ref = extractRef(refLink);
+        if (!ref) {
+            alert('Please enter a valid referral link containing ?ref=...');
+            return;
+        }
+
+        logEl.innerHTML = '';
+        successCount = 0;
+        failCount = 0;
+        updateStats();
+        startBtn.disabled = true;
+
+        appendLog(`Starting ${total} registrations...`, 'info');
+
+        for (let i = 1; i <= total; i++) {
+            const email = generateEmail();
+            appendLog(`[${i}/${total}] Sending: ${email} ...`, 'info');
+
+            const result = await subscribe(email, ref);
+            if (result.success) {
+                const newRef = result.data.referral_link || '-';
+                appendLog(`✅ [${i}] SUCCESS | ${email} → ${newRef}`, 'success');
+                successCount++;
+                try {
+                    const stored = JSON.parse(localStorage.getItem('euclid_success') || '[]');
+                    stored.push({ email, ref: newRef, data: result.data });
+                    localStorage.setItem('euclid_success', JSON.stringify(stored));
+                } catch (_) {}
+            } else {
+                const err = result.error || (result.data ? JSON.stringify(result.data) : 'unknown');
+                appendLog(`❌ [${i}] FAILED | ${email} | ${err.slice(0, 80)}`, 'error');
+                failCount++;
+            }
+            updateStats();
+
+            if (i < total) {
+                const delay = Math.random() * 3000 + 2000;
+                appendLog(`⏳ Waiting ${(delay/1000).toFixed(1)}s...`, 'wait');
+                await sleep(delay);
+            }
+        }
+
+        appendLog(`🎉 Done! Success: ${successCount}, Failed: ${failCount}`, 'info');
+        startBtn.disabled = false;
+    }
+
+    document.getElementById('count').addEventListener('keypress', e => { if (e.key === 'Enter') startRegister(); });
+    document.getElementById('refLink').addEventListener('keypress', e => { if (e.key === 'Enter') startRegister(); });
+</script>
+</body>
+</html>
